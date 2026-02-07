@@ -1,0 +1,248 @@
+// Variables
+$pink-50: #fdf2f8;
+$pink-100: #fce7f3;
+$pink-200: #fbcfe8;
+$pink-300: #f9a8d4;
+$pink-400: #f472b6;
+$pink-500: #ec4899;
+$pink-600: #db2777;
+$pink-700: #be185d;
+$pink-800: #9d174d;
+$pink-900: #831843;
+$rose-400: #fb7185;
+$rose-300: #fda4af;
+
+$font-display: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+.app {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+  background: linear-gradient(165deg, #fff5f7 0%, #fce7f3 35%, #fbcfe8 70%, #f9a8d4 100%);
+}
+
+.bg-hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(244, 114, 182, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(251, 207, 232, 0.15) 0%, transparent 60%);
+  &::before,
+  &::after {
+    content: '♥';
+    position: absolute;
+    font-size: clamp(2rem, 8vw, 4rem);
+    opacity: 0.12;
+    color: $pink-500;
+  }
+  &::before { top: 10%; left: 8%; }
+  &::after { bottom: 15%; right: 10%; }
+}
+
+.screen {
+  width: 100%;
+  max-width: 420px;
+  position: relative;
+  z-index: 1;
+}
+
+.for-name {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $pink-600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 1.75rem 1.5rem;
+  box-shadow:
+    0 4px 24px rgba(190, 24, 93, 0.12),
+    0 0 0 1px rgba(236, 72, 153, 0.08);
+}
+
+.question-card {
+  padding-bottom: 2rem;
+}
+
+.progress {
+  font-size: 0.8rem;
+  color: $pink-600;
+  opacity: 0.9;
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.question-text {
+  font-family: $font-display;
+  font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+  font-weight: 600;
+  color: $pink-900;
+  margin: 0 0 1.75rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.buttons-area {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  touch-action: none;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+@media (min-width: 480px) {
+  .buttons-area {
+    gap: 1rem 1.25rem;
+    max-width: 360px;
+  }
+}
+
+.btn {
+  font-family: $font-display;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.btn--good {
+  justify-self: end;
+  background: linear-gradient(135deg, $pink-500, $pink-600);
+  color: white;
+  box-shadow: 0 4px 16px rgba(219, 39, 119, 0.35);
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(219, 39, 119, 0.45);
+    transform: scale(1.02);
+  }
+}
+
+.btn--runaway {
+  background: linear-gradient(135deg, $pink-200, $pink-300);
+  color: $pink-800;
+  box-shadow: 0 2px 12px rgba(190, 24, 93, 0.2);
+  user-select: none;
+  -webkit-user-select: none;
+  justify-self: start;
+
+  &:hover {
+    cursor: default;
+  }
+}
+
+.wrong-message {
+  margin: 1rem 0 0;
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: $pink-700;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(190, 24, 93, 0.15);
+  animation: wrongPop 0.35s ease-out;
+}
+
+@keyframes wrongPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(-4px);
+  }
+  70% {
+    transform: scale(1.02) translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+// Result screen
+.screen--result {
+  text-align: center;
+}
+
+.result-card {
+  padding: 2rem 1.5rem;
+}
+
+.result-emoji {
+  font-size: 4rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.result-title {
+  font-family: $font-display;
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  font-weight: 700;
+  color: $pink-900;
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+.result-text {
+  font-size: 1.05rem;
+  color: $pink-700;
+  margin: 0 0 1.5rem;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, $pink-500, $pink-600);
+  color: white;
+  padding: 0.75rem 1.75rem;
+
+  &:hover {
+    box-shadow: 0 6px 20px rgba(219, 39, 119, 0.4);
+    transform: scale(1.02);
+  }
+}
+
+// Mobile
+@media (max-width: 480px) {
+  .app {
+    padding: 0.75rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .wrong-message {
+    margin-top: 0.85rem;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+  }
+}

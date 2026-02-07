@@ -1,0 +1,58 @@
+<div class="app">
+  <div class="bg-hearts" aria-hidden="true"></div>
+
+  @if (finished()) {
+    <section class="screen screen--result">
+      <div class="card result-card">
+        <span class="result-emoji">💕</span>
+        <h1 class="result-title">Маша, ты ответила на всё правильно!</h1>
+        <p class="result-text">Я, Миша, тебя очень люблю, Маша Граматикопуличка</p>
+        <button type="button" class="btn btn--primary" (click)="restart()">
+          Пройти ещё раз
+        </button>
+      </div>
+    </section>
+  } @else {
+    <section class="screen screen--question">
+      <p class="for-name">От Миши для Маши 💖</p>
+      <div class="card question-card">
+        <p class="progress">{{ currentIndex() + 1 }} / {{ totalQuestions }}</p>
+        <h2 class="question-text">{{ currentQuestion().question }}</h2>
+
+        <div
+          #buttonsArea
+          class="buttons-area"
+          (mousemove)="onPointerMove($event)"
+          (touchmove)="onPointerMove($event); $event.preventDefault()"
+          (touchstart)="onPointerMove($event)"
+        >
+          <button
+            #runawayBtn
+            type="button"
+            class="btn btn--runaway"
+            [style.transform]="'translate(' + runawayTranslateX() + 'px, ' + runawayTranslateY() + 'px)'"
+            (click)="onRunawayTap(); $event.preventDefault(); $event.stopPropagation()"
+          >
+            {{ currentQuestion().badAnswer }}
+          </button>
+
+          <button
+            type="button"
+            class="btn btn--good"
+            (click)="pickGood()"
+          >
+            {{ currentQuestion().goodAnswer }}
+          </button>
+        </div>
+
+        @if (wrongAnswerMessage()) {
+          <p class="wrong-message" role="alert">
+            {{ wrongAnswerMessage() }}
+          </p>
+        }
+      </div>
+    </section>
+  }
+
+  <router-outlet />
+</div>
